@@ -67,6 +67,7 @@ sudo apt install python3-matplotlib
 | `--chunk`             | 100     | Blocks per `GetBlockRange`                             |
 | `--steps`             | 20      | Measured range, tree-only or tx requests per wallet               |
 | `--start-height`      | 2000000 | Starting height (wallets are offset); with `--tx`, where transaction IDs are collected |
+| `--wallet-offset`     | 10      | Blocks between one wallet's starting height and the next wallet's (0 = every wallet reads the same range) |
 | `--tree-every`        | 5       | Call `GetTreeState` every N range requests (0 = never) |
 | `--tree-heights-file PATH` | —   | Run only `GetTreeState` at heights from a file |
 | `--tx`                | false   | Run only `GetTransaction`, on transactions from the 1000 compact blocks at `--start-height` |

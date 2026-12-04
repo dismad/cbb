@@ -63,6 +63,11 @@ struct Args {
     #[arg(long, default_value_t = 2_000_000)]
     start_height: u64,
 
+    /// Blocks between one wallet's starting height and the next wallet's
+    /// (0 = every wallet reads the same range)
+    #[arg(long, default_value_t = 10)]
+    wallet_offset: u64,
+
     /// Also call GetTreeState every N range requests (0 = never)
     #[arg(long, default_value_t = 5)]
     tree_every: u64,
@@ -753,6 +758,7 @@ async fn run_endpoint(
     let tree_every = args.tree_every;
     let warmup = args.warmup;
     let start_height = args.start_height;
+    let wallet_offset = args.wallet_offset;
     let setup = (0..args.concurrency).map(|wallet| {
         let endpoint = endpoint.clone();
         let tree_heights = tree_heights.clone();
@@ -777,7 +783,7 @@ async fn run_endpoint(
                 let index = ((first + u128::from(warmup)) % len) as usize;
                 WalletWorkload::Txs { txs, index }
             } else {
-                let start = start_height + wallet as u64 * 10;
+                let start = start_height + wallet as u64 * wallet_offset;
                 for step in 0..warmup {
                     let result = fetch_range(&mut client, start + step * chunk, chunk, order, timeout).await;
                     warmup_errors += usize::from(result.is_err());
